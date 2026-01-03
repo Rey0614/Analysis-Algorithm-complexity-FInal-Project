@@ -11,47 +11,53 @@ def gcd_iterative(a, b):
     return a
   
 def gcd_recursive(a, b):
-  if b == 0:
-      return a
-  return gcd_recursive(b, a % b)
+    if b == 0:
+        return a
+    return gcd_recursive(b, a % b)
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Visualize algorithm complexity for exponentiation")
-    parser.add_argument("--input", type=int, default=10000, help="Maximum range value for n (the exponent)")
+    
+    parser = argparse.ArgumentParser(description="Visualize algorithm complexity for GCD")
+    parser.add_argument("--input", type=int, default=10000, help="Maximum range value for n")
     args = parser.parse_args()
     
-    angka = 100000
     
-    semua_n = range(1, args.input + 1, 20)
+    fixed_number = 100000
     
-    itarative_time = []
-    recursive_time = []
+    
+    input_range = range(1, args.input + 1, 20)
+    
+    
+    iterative_times = []
+    recursive_times = []
 
-    print(f"Starting with this number of angka = {angka} and with variable n starting from 1 to 100000")
+    print(f"Starting with fixed number = {fixed_number} and variable n from 1 to {args.input}")
     
-    for n in semua_n:
-        waktu_mulai = time.perf_counter()
-        gcd_iterative(angka, n)
-        waktu_selesai = time.perf_counter()
-        itarative_time.append(waktu_selesai - waktu_mulai)
+    for n in input_range:
+       
+        start_time = time.perf_counter()
+        gcd_iterative(fixed_number, n)
+        end_time = time.perf_counter()
+        iterative_times.append(end_time - start_time)
         
-        waktu_mulai = time.perf_counter()
-        gcd_recursive(angka, n)
-        waktu_selesai = time.perf_counter()
-        recursive_time.append(waktu_selesai - waktu_mulai)
+        start_time = time.perf_counter()
+        gcd_recursive(fixed_number, n)
+        end_time = time.perf_counter()
+        recursive_times.append(end_time - start_time)
 
-    print("終了。プロットを作っています。。。")
+    
+    print("Finished. Creating plot...")
     
     plt.figure(figsize=(12, 7))
     
-    plt.plot(semua_n, itarative_time, label="Iterative - O(n)")
-    plt.plot(semua_n, recursive_time, label="Recursive - O(n)")
     
-    plt.xlabel("Input Size 'n' (greatest common divisor)")
+    plt.plot(input_range, iterative_times, label="Iterative - O(log n)")
+    plt.plot(input_range, recursive_times, label="Recursive - O(log n)")
+    
+    plt.xlabel("Input Size 'n'")
     plt.ylabel("Execution Time (seconds)")
-    plt.title(f"Algorithm Complexity Comparison: Calculating gcd({angka}, n)")
+    plt.title(f"Algorithm Complexity Comparison: Calculating gcd({fixed_number}, n)")
     plt.legend()
     plt.grid(True, which='both', linestyle='--', linewidth=0.5)
-
 
     plt.show()
